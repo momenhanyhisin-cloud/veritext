@@ -11,7 +11,7 @@ python -m veritext eval                         # controlled-injection evaluatio
 python -m unittest discover -s tests            # 13 regression tests
 ```
 
-中文说明见 [README.zh.md](README.zh.md)。
+中文说明见 [README.md](README.md)。
 
 ## What it checks
 
@@ -109,7 +109,7 @@ python -m veritext check examples/zh_sample.txt --no-clean
 In order of expected payoff:
 
 1. **Semantic judgement for C3.** Currently surface word overlap; embedding similarity would cut false positives but introduces a model dependency — a trade-off to weigh.
-2. **Citation–claim alignment.** Pair markers like [12] with the claims they are supposed to support.
+2. **Citation–claim alignment.** Pair markers like [12] with the claims they are supposed to support. Motivation: Matthew Lease's keynote at the PSO 2024 AI Conference (Understanding Responsible AI) — RAG makes evidence checkable, but retrieved material must actually support the claim; a source link alone does not make an answer reliable. The Oxford–UN AI & Law course materials frame the same point as a duty: verification cannot be delegated to the AI; accuracy remains the submitter's responsibility (course-material framing).
 3. **Browser extension or API.**
 
 ## Related
