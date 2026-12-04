@@ -1,0 +1,44 @@
+{
+  "adversarial_negatives": {
+    "total": 5,
+    "false_positives": 0,
+    "detail": []
+  },
+  "scores": {
+    "C1_numeric_conflict": {
+      "injected": 6,
+      "hit": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "false_positive": 0
+    },
+    "C2_dangling_reference": {
+      "injected": 6,
+      "hit": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "false_positive": 0
+    },
+    "C3_empty_causality": {
+      "injected": 6,
+      "hit": 6,
+      "recall": 1.0,
+      "precision": 0.857,
+      "f1": 0.923,
+      "false_positive": 1
+    },
+    "C4_unhedged_universal": {
+      "injected": 6,
+      "hit": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "false_positive": 0
+    }
+  },
+  "baseline_false_positives_on_clean": 2,
+  "n_cases": 24,
+  "details": {}
+}
