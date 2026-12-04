@@ -1,0 +1,6 @@
+Sparse retrieval models often fail on long documents because the term
+distribution becomes diffuse. We introduce a two-stage reranker that first
+filters candidates with a lexical score and then rescores the top fifty with
+a cross-encoder. On the development set the reranker raises nDCG from 0.412
+to 0.487. The gain comes mostly from queries longer than twelve tokens. We
+report the ablation in Table 3 and discuss the cost in the appendix.

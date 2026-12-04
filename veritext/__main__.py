@@ -1,0 +1,76 @@
+"""命令行入口：python -m veritext <command>"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .evaluate import evaluate
+from .preprocess import clean, strip_references
+from .report import analyze, to_json, to_markdown
+
+
+def cmd_check(args) -> int:
+    path = Path(args.file)
+    if not path.exists():
+        print(f"找不到文件：{path}", file=sys.stderr)
+        return 2
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    if not args.no_clean:
+        text = strip_references(text)
+        text = clean(text)
+    result = analyze(text)
+    if args.json:
+        out = to_json(result)
+    else:
+        out = to_markdown(result, source_name=path.name)
+    if args.out:
+        Path(args.out).write_text(out, encoding="utf-8")
+        print(f"已写入 {args.out}")
+    else:
+        print(out)
+    return 0
+
+
+def cmd_eval(args) -> int:
+    res = evaluate(verbose=args.verbose)
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+    print("受控注入评测（每类缺陷注入到 6 段不同体裁的干净文本）\n")
+    print(f"{'检查项':32s} {'注入':>4s} {'命中':>4s} {'召回':>6s} {'精确':>6s} {'F1':>6s}")
+    print("-" * 66)
+    for code, s in res["scores"].items():
+        print(f"{code:32s} {s['injected']:>4d} {s['hit']:>4d} "
+              f"{s['recall']:>6.2f} {s['precision']:>6.2f} {s['f1']:>6.2f}")
+    print("-" * 66)
+    print(f"用例总数 {res['n_cases']}｜干净文本上的基线误报（非 info）"
+          f"{res['baseline_false_positives_on_clean']} 条")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="veritext", description="可审计的文本一致性诊断")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("check", help="检查一个文本文件")
+    c.add_argument("file")
+    c.add_argument("--json", action="store_true")
+    c.add_argument("--out", help="写到文件而不是打印")
+    c.add_argument("--no-clean", action="store_true",
+                   help="不做 PDF 行号/页眉清洗（输入本身已是干净文本时用）")
+    c.set_defaults(func=cmd_check)
+
+    e = sub.add_parser("eval", help="跑受控注入评测")
+    e.add_argument("--json", action="store_true")
+    e.add_argument("--verbose", action="store_true")
+    e.set_defaults(func=cmd_eval)
+
+    args = p.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
