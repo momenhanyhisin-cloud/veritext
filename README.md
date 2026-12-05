@@ -1,5 +1,7 @@
 # VeriText
 
+[![ci](https://github.com/momenhanyhisin-cloud/veritext/actions/workflows/ci.yml/badge.svg)](https://github.com/momenhanyhisin-cloud/veritext/actions/workflows/ci.yml)
+
 **可审计的文本一致性诊断工具**：给它一段英文或中文，它找出文本内部自相矛盾、指代悬空、因果落空、无据全称的地方，并给出原文位置作为证据。
 
 不依赖任何模型权重、分词器或词典下载。`numpy` 都不用，纯标准库，clone 下来就能跑。
