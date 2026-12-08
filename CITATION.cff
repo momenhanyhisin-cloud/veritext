@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "veritext"
+abstract: "A checker for five classes of text defects in scholarly prose."
+authors:
+  - family-names: Jin
+    given-names: Xi
+    orcid: "https://orcid.org/0009-0003-2131-501X"
+    affiliation: "Zhengzhou University"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/momenhanyhisin-cloud/veritext"
+keywords:
+  - text quality
+  - evaluation
+  - academic writing

@@ -1,0 +1,22 @@
+{
+  "title": "veritext",
+  "description": "A checker for five classes of text defects in scholarly prose. 13 unit tests, run in CI on every push; input checksums pinned in SHA256SUMS. It flags the defect classes it was written for, not bad writing in general.",
+  "creators": [
+    {
+      "name": "Jin, Xi",
+      "orcid": "0009-0003-2131-501X",
+      "affiliation": "Zhengzhou University",
+      "type": "ProjectMember"
+    }
+  ],
+  "version": "0.1.0",
+  "access_right": "open",
+  "keywords": [
+    "text quality",
+    "evaluation",
+    "academic writing"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "language": "eng"
+}
