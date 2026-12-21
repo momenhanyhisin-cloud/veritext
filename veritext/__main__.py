@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .evaluate import evaluate
+from .fidelity import compare as compare_fidelity, to_markdown as fidelity_markdown
 from .preprocess import clean, strip_references
 from .report import analyze, to_json, to_markdown
 
@@ -51,6 +52,27 @@ def cmd_eval(args) -> int:
     return 0
 
 
+def cmd_fidelity(args) -> int:
+    src = Path(args.source)
+    summary = Path(args.summary)
+    for p in (src, summary):
+        if not p.exists():
+            print(f"找不到文件：{p}", file=sys.stderr)
+            return 2
+    rep = compare_fidelity(src.read_text(encoding="utf-8", errors="ignore"),
+                           summary.read_text(encoding="utf-8", errors="ignore"))
+    if args.json:
+        print(json.dumps(rep.as_dict(), ensure_ascii=False, indent=2))
+    else:
+        out = fidelity_markdown(rep, source_name=src.name, summary_name=summary.name)
+        if args.out:
+            Path(args.out).write_text(out, encoding="utf-8")
+            print(f"已写入 {args.out}")
+        else:
+            print(out)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="veritext", description="可审计的文本一致性诊断")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -67,6 +89,13 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--json", action="store_true")
     e.add_argument("--verbose", action="store_true")
     e.set_defaults(func=cmd_eval)
+
+    f = sub.add_parser("fidelity", help="比较源文本与摘要的 hedge/因果动词密度（词面启发式）")
+    f.add_argument("source")
+    f.add_argument("summary")
+    f.add_argument("--json", action="store_true")
+    f.add_argument("--out", help="写到文件而不是打印")
+    f.set_defaults(func=cmd_fidelity)
 
     args = p.parse_args(argv)
     return args.func(args)
