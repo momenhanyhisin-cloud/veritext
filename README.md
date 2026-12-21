@@ -42,6 +42,8 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 
 解释忠实度的边界——思维链可能只是事后合理化、定义—应用分离，以及规则引擎能查与不能查的三层区分——见 [`docs/explanation-faithfulness.md`](docs/explanation-faithfulness.md)。它同样是设计注记，不是新功能。
 
+反义两型（渐进／互补）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 中英密度不可比（英文分母是词、中文分母是字）；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
+
 ## 评测（可复现）
 
 方法：**受控注入**。准备 6 段不同体裁的干净文本（学术摘要、方法说明、结果报告、项目描述、科普、中文），把已知缺陷埋进去，看能不能抓到。真相是已知的，所以 precision 和 recall 都算得干净。
