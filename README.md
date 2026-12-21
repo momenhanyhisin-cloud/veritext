@@ -43,6 +43,7 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 解释忠实度的边界——思维链可能只是事后合理化、定义—应用分离，以及规则引擎能查与不能查的三层区分——见 [`docs/explanation-faithfulness.md`](docs/explanation-faithfulness.md)。它同样是设计注记，不是新功能。
 
 反义两型（渐进／互补）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 中英密度不可比（英文分母是词、中文分母是字）；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
+把文档当序列：逐句指标的 ACF、趋势强度与滑动窗口 KL 突变，以及密度的基准刻度（V1、V2 两条提案）见 [`docs/sequence-diagnostics-and-scaled-density.md`](docs/sequence-diagnostics-and-scaled-density.md)。这是设计注记与报告口径提案，不是新功能。
 
 ## 评测（可复现）
 
@@ -104,6 +105,8 @@ docs/
   hedge-fidelity.md  跨文本保真度的指标、读法与边界
   discourse-diagnostics.md  C2/C3/C4 的话语层修正建议
   explanation-faithfulness.md  解释忠实度的边界与提案
+  antonymy-and-unit-granularity.md  反义两型、单位口径与可比性缺口
+  sequence-diagnostics-and-scaled-density.md  文本当序列：自相关、突变与密度刻度
 tests/
   test_basic.py   13 个检查回归
   test_fidelity.py 4 个保真度测试
