@@ -38,6 +38,8 @@ python -m unittest discover -s tests            # 17 个回归测试
 
 `fidelity` 比较源文本与派生文本（摘要、改写、模型总结），报告 hedge 密度、因果动词密度及其比值。它是词面红旗，不做语义判断。指标定义、读法与边界见 [`docs/hedge-fidelity.md`](docs/hedge-fidelity.md)。
 
+C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前提区分，以及验证方案——见 [`docs/discourse-diagnostics.md`](docs/discourse-diagnostics.md)。它是设计注记，不是新功能。
+
 ## 评测（可复现）
 
 方法：**受控注入**。准备 6 段不同体裁的干净文本（学术摘要、方法说明、结果报告、项目描述、科普、中文），把已知缺陷埋进去，看能不能抓到。真相是已知的，所以 precision 和 recall 都算得干净。
@@ -96,6 +98,7 @@ veritext/
   evaluate.py     受控注入 + 对抗负例
 docs/
   hedge-fidelity.md  跨文本保真度的指标、读法与边界
+  discourse-diagnostics.md  C2/C3/C4 的话语层修正建议
 tests/
   test_basic.py   13 个检查回归
   test_fidelity.py 4 个保真度测试
