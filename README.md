@@ -49,6 +49,10 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 
 词向量、注意力与 SVD——余弦只量方向、注意力权重不是置信概率、低秩截断有损与条件数——见 [`docs/embedding-geometry-and-svd.md`](docs/embedding-geometry-and-svd.md)。这是设计注记，不是新功能。
 
+概率论口径——四种收敛的强弱关系、弱/强大数定律、中心极限定理的条件、特征函数与 Berry–Esseen，以及 p 值、置信区间、相关系数、困惑度的常见误读——见 [`docs/probability-convergence-and-limit-theorems.md`](docs/probability-convergence-and-limit-theorems.md)。这是报告口径提案，不是新功能。
+
+多模态内容互补与测量边界——QCC-DML 的图文互补、帖子质量、来源可信度、购买唤起得分与 PEF，以及“互补不是两模态都有”“质量是二维的”“聚合层要重验”三条可迁移经验——见 [`docs/multimodal-content-complementarity-and-measurement.md`](docs/multimodal-content-complementarity-and-measurement.md)。这是设计注记，不是新功能。
+
 ## 评测（可复现）
 
 方法：**受控注入**。准备 6 段不同体裁的干净文本（学术摘要、方法说明、结果报告、项目描述、科普、中文），把已知缺陷埋进去，看能不能抓到。真相是已知的，所以 precision 和 recall 都算得干净。
@@ -113,6 +117,8 @@ docs/
   sequence-diagnostics-and-scaled-density.md  文本当序列：自相关、突变与密度刻度
   perplexity-probability-calibration.md  困惑度、下一词概率与校准的口径
   embedding-geometry-and-svd.md  词向量几何、注意力与低秩截断
+  probability-convergence-and-limit-theorems.md  概率论口径、收敛与极限定理的常见误读
+  multimodal-content-complementarity-and-measurement.md  多模态互补、帖子质量与聚合边界
 tests/
   test_basic.py   13 个检查回归
   test_fidelity.py 4 个保真度测试
