@@ -9,8 +9,9 @@
 ```bash
 python -m veritext check your_text.txt          # 出 Markdown 报告
 python -m veritext check your_text.txt --json   # 出机器可读结果
+python -m veritext fidelity source.txt summary.txt  # 比较源文本与摘要的 hedge/因果动词密度
 python -m veritext eval                         # 跑受控注入评测
-python -m unittest discover -s tests            # 13 个回归测试
+python -m unittest discover -s tests            # 17 个回归测试
 ```
 
 ## 它查什么
@@ -32,6 +33,10 @@ python -m unittest discover -s tests            # 13 个回归测试
 - **语义层面的逻辑**。它比的是词面共享，不是真正的语义蕴含。
 
 把"没有高危发现"理解为**"这段文字没有明显自相矛盾"**，不是"这段文字是对的"。报告末尾也会印这段话。
+
+## 跨文本保真度
+
+`fidelity` 比较源文本与派生文本（摘要、改写、模型总结），报告 hedge 密度、因果动词密度及其比值。它是词面红旗，不做语义判断。指标定义、读法与边界见 [`docs/hedge-fidelity.md`](docs/hedge-fidelity.md)。
 
 ## 评测（可复现）
 
@@ -84,11 +89,16 @@ veritext/
   features.py     TTR / MTLD / 句长分布 / hedge 与全称量词密度 / 名词化比例
   claims.py       数值声称抽取：一对一贪心匹配 + scope 标注
   consistency.py  五条检查
+  fidelity.py     跨文本 hedge 与因果动词密度比较
   risk.py         风险分（info 不计入）与分档
   report.py       Markdown / JSON 报告
   preprocess.py   PDF 文本清洗
   evaluate.py     受控注入 + 对抗负例
-tests/test_basic.py
+docs/
+  hedge-fidelity.md  跨文本保真度的指标、读法与边界
+tests/
+  test_basic.py   13 个检查回归
+  test_fidelity.py 4 个保真度测试
 examples/         样例输入（下面每份报告都由它们重生成）
 results/          样例报告 + 评测结果
 ```
@@ -110,7 +120,8 @@ python -m veritext check examples/zh_sample.txt --no-clean
 
 1. **补 C3 的语义判断**。现在是词面共享，改用 embedding 相似度能明显降误报，但会引入模型依赖，要权衡。
 2. **加"引用-论断对齐"**。把 [12] 这类引用标记与论断配对，看引用是否真的支撑它。动机来自 Matthew Lease 在 PSO 2024 AI Conference 主旨演讲（Understanding Responsible AI）中的论点：RAG 能引入新信息、便于检查证据，但被检索材料必须真正支撑主张——仅有来源链接不等于回答可靠。牛津—联合国 AI 法治课程材料把这表述为一条义务：核验不可委托给 AI，准确性始终是提交者的责任（课程材料口径）。
-3. **做成浏览器插件或 API**。
+3. **把 fidelity 从密度升级到主张级**。需要句对齐与四类标注；四分类人工一致性低于二分，先做二分会更稳。
+4. **做成浏览器插件或 API**。
 
 ## 相关项目
 
