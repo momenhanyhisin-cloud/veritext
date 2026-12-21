@@ -159,7 +159,11 @@ def check_unhedged_universal(sentences: list[Sentence], claims: list[Claim]) -> 
         has_num = s.index in claim_sents
         has_src = claim_sents.get(s.index, False) or any(
             m in s.text.lower() for m in ("et al", "fig", "table", "来源", "据"))
-        if has_num and has_src:
+        # A single support is enough to exempt the sentence: a number, an
+        # explicit source, or a scope limiter. The earlier `and` required both
+        # number and source and therefore flagged sourced universals with no
+        # numeric claim in the same sentence.
+        if has_num or has_src:
             continue
         if any(m in s.text.lower() for m in SCOPE_LIMITERS):
             continue

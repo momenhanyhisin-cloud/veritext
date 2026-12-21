@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .features import HEDGES
-from .segment import Sentence, split_sentences, tokenize
+from .segment import Sentence, has_cjk, split_sentences, tokenize
 
 CAUSAL_VERBS = {
     "cause", "causes", "caused", "causing",
@@ -50,6 +50,9 @@ class FidelityReport:
     hedge_ratio: float | None
     causal_ratio: float | None
     flagged_sentences: list[dict] = field(default_factory=list)
+    source_unit: str = "word"
+    summary_unit: str = "word"
+    units_comparable: bool = True
 
     def as_dict(self) -> dict:
         return {
@@ -66,7 +69,27 @@ class FidelityReport:
             "hedge_ratio": None if self.hedge_ratio is None else round(self.hedge_ratio, 3),
             "causal_ratio": None if self.causal_ratio is None else round(self.causal_ratio, 3),
             "flagged_sentences": self.flagged_sentences,
+            "source_unit": self.source_unit,
+            "summary_unit": self.summary_unit,
+            "units_comparable": self.units_comparable,
         }
+
+
+def _denominator_unit(text: str) -> str:
+    """What one token in the denominator means: a word, a CJK character, or mixed.
+
+    ``tokenize`` emits Latin words/numbers as tokens and CJK characters as
+    single tokens. A density per 1,000 tokens is therefore per 1,000 words in
+    English but per 1,000 characters in Chinese; crossing languages or mixing
+    them inside one text is not a like-for-like comparison.
+    """
+    cjk = has_cjk(text)
+    latin = any(("a" <= c.lower() <= "z") for c in text)
+    if cjk and latin:
+        return "mixed"
+    if cjk:
+        return "char"
+    return "word"
 
 
 def _count_terms(text: str, vocab: set[str], zh_terms: tuple[str, ...] = ()) -> int:
@@ -110,6 +133,7 @@ def compare(source: str, summary: str) -> FidelityReport:
     s_cpk, d_cpk = sc * 1000.0 / src_toks, dc * 1000.0 / sum_toks
 
     flagged = _flagged(sum_sents, CAUSAL_VERBS, "causal")
+    su, du = _denominator_unit(source), _denominator_unit(summary)
     return FidelityReport(
         source_tokens=src_toks,
         summary_tokens=sum_toks,
@@ -124,12 +148,20 @@ def compare(source: str, summary: str) -> FidelityReport:
         hedge_ratio=(d_hpk / s_hpk) if s_hpk > 0 else None,
         causal_ratio=(d_cpk / s_cpk) if s_cpk > 0 else None,
         flagged_sentences=flagged,
+        source_unit=su,
+        summary_unit=du,
+        units_comparable=(su == du and su != "mixed"),
     )
+
+
+def _unit_label(unit: str) -> str:
+    return {"word": "千词", "char": "千字", "mixed": "千单位"}.get(unit, "千单位")
 
 
 def to_markdown(rep: FidelityReport, source_name: str = "source", summary_name: str = "summary") -> str:
     def ratio(x):
         return "n/a" if x is None else f"{x:.2f}"
+    label = _unit_label(rep.source_unit if rep.units_comparable else "mixed")
     lines = [
         "# 跨文本保真度（词面启发式）",
         "",
@@ -137,9 +169,17 @@ def to_markdown(rep: FidelityReport, source_name: str = "source", summary_name: 
         "",
         "| 指标 | 源文本 | 派生文本 | 派生/源 |",
         "|---|---:|---:|---:|",
-        f"| hedge / 千词 | {rep.source_hedge_per_k:.2f} | {rep.summary_hedge_per_k:.2f} | {ratio(rep.hedge_ratio)} |",
-        f"| 因果动词 / 千词 | {rep.source_causal_per_k:.2f} | {rep.summary_causal_per_k:.2f} | {ratio(rep.causal_ratio)} |",
+        f"| hedge / {label} | {rep.source_hedge_per_k:.2f} | {rep.summary_hedge_per_k:.2f} | {ratio(rep.hedge_ratio)} |",
+        f"| 因果动词 / {label} | {rep.source_causal_per_k:.2f} | {rep.summary_causal_per_k:.2f} | {ratio(rep.causal_ratio)} |",
         "",
+    ]
+    if not rep.units_comparable:
+        lines += [
+            f"**单位警告：** 源文本分母单位为 `{rep.source_unit}`，派生文本为 "
+            f"`{rep.summary_unit}`；两者的密度不可直接比较（英文按词、中文按字，混合文本同时计）。",
+            "",
+        ]
+    lines += [
         "读法：若派生文本的 hedge 密度明显下降、因果动词密度明显上升，提示可能存在"
         "“模糊限制语丢失”或“关联升级为因果”。这是词面红旗，不是语义判断；"
         "它不比较句子是否一一对应，也不判断结论真假。",

@@ -170,6 +170,9 @@ NEGATIVES = [
     ("sourced-number",
      "As reported in Table 3, the accuracy is 0.87 on the test set.",
      "C5_bare_number"),
+    ("sourced-universal",
+     "As reported in Table 3, all models were trained on one corpus.",
+     "C4_unhedged_universal"),
 ]
 
 
