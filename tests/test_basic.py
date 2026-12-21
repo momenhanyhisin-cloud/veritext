@@ -76,6 +76,12 @@ class TestConsistency(unittest.TestCase):
         self.assertNotIn("C4_unhedged_universal",
                          codes("All models in this study were trained on one corpus."))
 
+    def test_sourced_universal_not_flagged(self):
+        # Regression: C4 once required both a number AND a source to exempt a
+        # sentence, so a sourced universal with no number was still flagged.
+        self.assertNotIn("C4_unhedged_universal",
+                         codes("As reported in Table 3, all models were trained on one corpus."))
+
     def test_long_fragment_skipped(self):
         blob = "memory 8 GiB memory 12 GiB " * 40  # 一个超长片段
         self.assertNotIn("C1_numeric_conflict", codes(blob))

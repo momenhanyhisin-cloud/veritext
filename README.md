@@ -11,7 +11,7 @@ python -m veritext check your_text.txt          # 出 Markdown 报告
 python -m veritext check your_text.txt --json   # 出机器可读结果
 python -m veritext fidelity source.txt summary.txt  # 比较源文本与摘要的 hedge/因果动词密度
 python -m veritext eval                         # 跑受控注入评测
-python -m unittest discover -s tests            # 17 个回归测试
+python -m unittest discover -s tests            # 20 个回归测试
 ```
 
 ## 它查什么
@@ -36,13 +36,13 @@ python -m unittest discover -s tests            # 17 个回归测试
 
 ## 跨文本保真度
 
-`fidelity` 比较源文本与派生文本（摘要、改写、模型总结），报告 hedge 密度、因果动词密度及其比值。它是词面红旗，不做语义判断。指标定义、读法与边界见 [`docs/hedge-fidelity.md`](docs/hedge-fidelity.md)。
+`fidelity` 比较源文本与派生文本（摘要、改写、模型总结），报告 hedge 密度、因果动词密度及其比值。它是词面红旗，不做语义判断。报告会声明分母单位（`word` / `char` / `mixed`）；跨语言或混合文本会打印单位警告，提示密度不可直接比较。指标定义、读法与边界见 [`docs/hedge-fidelity.md`](docs/hedge-fidelity.md)。
 
 C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前提区分，以及验证方案——见 [`docs/discourse-diagnostics.md`](docs/discourse-diagnostics.md)。它是设计注记，不是新功能。
 
 解释忠实度的边界——思维链可能只是事后合理化、定义—应用分离，以及规则引擎能查与不能查的三层区分——见 [`docs/explanation-faithfulness.md`](docs/explanation-faithfulness.md)。它同样是设计注记，不是新功能。
 
-反义两型（渐进／互补）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 中英密度不可比（英文分母是词、中文分母是字）；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
+反义两型（渐进／互补）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 的报告已声明分母单位（word/char/mixed）并对跨语言或混合文本打印单位警告，但密度本身仍不可直接相减；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
 把文档当序列：逐句指标的 ACF、趋势强度与滑动窗口 KL 突变，以及密度的基准刻度（V1、V2 两条提案）见 [`docs/sequence-diagnostics-and-scaled-density.md`](docs/sequence-diagnostics-and-scaled-density.md)。这是设计注记与报告口径提案，不是新功能。
 
 困惑度、下一词概率与校准——为什么平均负对数似然取指数是困惑度、困惑度横比的四个硬条件、以及为什么概率高不等于有把握——见 [`docs/perplexity-probability-calibration.md`](docs/perplexity-probability-calibration.md)。这是口径提案，不是新功能。
@@ -65,7 +65,7 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 | C4 无据全称 | 6 | 6 | 1.00 | 1.00 | 1.00 |
 
 - 24 个注入用例，干净文本上的基线误报（非 info）**2 条**
-- **5 条对抗负例**（读起来像缺陷、其实是正常写作），误报 **0 条**
+- **6 条对抗负例**（读起来像缺陷、其实是正常写作），误报 **0 条**
 
 对抗负例是这张表里最重要的部分。它包含：
 
@@ -74,6 +74,7 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 3. "The parser runs fast. It handles long input."——正常指代，不该报
 4. "Each sentence is tagged"——限定用法，不该报
 5. "As reported in Table 3, the accuracy is 0.87"——有来源，不该报
+6. "As reported in Table 3, all models were trained on one corpus."——有来源的全称，不该报（修复 C4 原先要求“数值且有来源”才豁免的逻辑错误）
 
 **必须说清的局限**：注入的是"人工构造的典型形态"，真实 LLM 的错误更隐蔽。所以上面 1.00 的召回是**上界**，不是真实场景的期望值。C3 的 0.86 精确率也说明这类语义判断本身就是弱项。
 
@@ -120,7 +121,7 @@ docs/
   probability-convergence-and-limit-theorems.md  概率论口径、收敛与极限定理的常见误读
   multimodal-content-complementarity-and-measurement.md  多模态互补、帖子质量与聚合边界
 tests/
-  test_basic.py   13 个检查回归
+  test_basic.py   16 个检查回归
   test_fidelity.py 4 个保真度测试
 examples/         样例输入（下面每份报告都由它们重生成）
 results/          样例报告 + 评测结果

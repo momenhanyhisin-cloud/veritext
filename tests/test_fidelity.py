@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from veritext.fidelity import compare
+from veritext.fidelity import compare, to_markdown
 
 
 class TestFidelity(unittest.TestCase):
@@ -39,6 +39,19 @@ class TestFidelity(unittest.TestCase):
         self.assertGreater(r.source_hedges, 0)
         self.assertGreater(r.summary_causal, 0)
         self.assertEqual(r.summary_hedges, 0)
+
+    def test_unit_units_declared_for_monolingual_text(self):
+        r = compare("The treatment may affect employment.", "The treatment increases employment.")
+        self.assertEqual(r.source_unit, "word")
+        self.assertEqual(r.summary_unit, "word")
+        self.assertTrue(r.units_comparable)
+
+    def test_cross_language_density_is_marked_incomparable(self):
+        r = compare("该措施可能有助于就业，但证据有限。", "The treatment increases employment.")
+        self.assertFalse(r.units_comparable)
+        self.assertEqual((r.source_unit, r.summary_unit), ("char", "word"))
+        self.assertIn("单位警告", to_markdown(r))
+        self.assertFalse(r.as_dict()["units_comparable"])
 
 
 if __name__ == "__main__":

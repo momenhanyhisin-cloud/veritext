@@ -7,8 +7,9 @@ No model weights, no tokenizer downloads, no dictionaries. Pure Python standard 
 ```bash
 python -m veritext check your_text.txt          # Markdown report
 python -m veritext check your_text.txt --json   # machine-readable output
+python -m veritext fidelity source.txt summary.txt  # hedge/causal density comparison
 python -m veritext eval                         # controlled-injection evaluation
-python -m unittest discover -s tests            # 13 regression tests
+python -m unittest discover -s tests            # 20 regression tests
 ```
 
 中文说明见 [README.md](README.md)。
@@ -45,7 +46,7 @@ Method: **controlled injection**. Six clean texts of different genres (abstract,
 | C4 unsupported universal | 6 | 6 | 1.00 | 1.00 | 1.00 |
 
 - 24 injected cases; baseline false positives on clean texts (non-info): **2**
-- **5 adversarial negatives** (look like defects, are normal writing): **0 false positives**
+- **6 adversarial negatives** (look like defects, are normal writing): **0 false positives**
 
 The adversarial negatives are the most important part of this table:
 
@@ -54,6 +55,7 @@ The adversarial negatives are the most important part of this table:
 3. "The parser runs fast. It handles long input." — normal anaphora, must not flag
 4. "Each sentence is tagged" — distributive use, must not flag
 5. "As reported in Table 3, the accuracy is 0.87" — sourced, must not flag
+6. "As reported in Table 3, all models were trained on one corpus." — a sourced universal, must not flag (fixes the C4 logic bug that required both a number and a source)
 
 **Honest limitation**: injected defects are hand-constructed typical shapes. Real LLM errors are subtler, so the 1.00 recall above is an **upper bound**, not an expectation on real-world text. C3's 0.86 precision also shows that this kind of semantic judgement is inherently the weak spot.
 
