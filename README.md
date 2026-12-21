@@ -45,6 +45,10 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 反义两型（渐进／互补）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 中英密度不可比（英文分母是词、中文分母是字）；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
 把文档当序列：逐句指标的 ACF、趋势强度与滑动窗口 KL 突变，以及密度的基准刻度（V1、V2 两条提案）见 [`docs/sequence-diagnostics-and-scaled-density.md`](docs/sequence-diagnostics-and-scaled-density.md)。这是设计注记与报告口径提案，不是新功能。
 
+困惑度、下一词概率与校准——为什么平均负对数似然取指数是困惑度、困惑度横比的四个硬条件、以及为什么概率高不等于有把握——见 [`docs/perplexity-probability-calibration.md`](docs/perplexity-probability-calibration.md)。这是口径提案，不是新功能。
+
+词向量、注意力与 SVD——余弦只量方向、注意力权重不是置信概率、低秩截断有损与条件数——见 [`docs/embedding-geometry-and-svd.md`](docs/embedding-geometry-and-svd.md)。这是设计注记，不是新功能。
+
 ## 评测（可复现）
 
 方法：**受控注入**。准备 6 段不同体裁的干净文本（学术摘要、方法说明、结果报告、项目描述、科普、中文），把已知缺陷埋进去，看能不能抓到。真相是已知的，所以 precision 和 recall 都算得干净。
@@ -107,6 +111,8 @@ docs/
   explanation-faithfulness.md  解释忠实度的边界与提案
   antonymy-and-unit-granularity.md  反义两型、单位口径与可比性缺口
   sequence-diagnostics-and-scaled-density.md  文本当序列：自相关、突变与密度刻度
+  perplexity-probability-calibration.md  困惑度、下一词概率与校准的口径
+  embedding-geometry-and-svd.md  词向量几何、注意力与低秩截断
 tests/
   test_basic.py   13 个检查回归
   test_fidelity.py 4 个保真度测试
