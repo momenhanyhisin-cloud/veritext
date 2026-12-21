@@ -40,6 +40,8 @@ python -m unittest discover -s tests            # 17 个回归测试
 
 C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前提区分，以及验证方案——见 [`docs/discourse-diagnostics.md`](docs/discourse-diagnostics.md)。它是设计注记，不是新功能。
 
+解释忠实度的边界——思维链可能只是事后合理化、定义—应用分离，以及规则引擎能查与不能查的三层区分——见 [`docs/explanation-faithfulness.md`](docs/explanation-faithfulness.md)。它同样是设计注记，不是新功能。
+
 ## 评测（可复现）
 
 方法：**受控注入**。准备 6 段不同体裁的干净文本（学术摘要、方法说明、结果报告、项目描述、科普、中文），把已知缺陷埋进去，看能不能抓到。真相是已知的，所以 precision 和 recall 都算得干净。
@@ -99,6 +101,7 @@ veritext/
 docs/
   hedge-fidelity.md  跨文本保真度的指标、读法与边界
   discourse-diagnostics.md  C2/C3/C4 的话语层修正建议
+  explanation-faithfulness.md  解释忠实度的边界与提案
 tests/
   test_basic.py   13 个检查回归
   test_fidelity.py 4 个保真度测试
