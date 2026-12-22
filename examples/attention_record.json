@@ -1,0 +1,12 @@
+{
+  "claim": "the model used the date as evidence",
+  "model": "checkpoint-name",
+  "layers": [5, 6],
+  "heads": [3, 7],
+  "prompt": "full prompt or stable hash",
+  "aggregation": "rollout",
+  "rollout_rule": "mean over layers 5->6",
+  "normalization": "softmax over positions 1..i; padding excluded; system prompt included",
+  "intervention": {"method": "delete", "effect": 0.31, "metric": "logit gap"},
+  "baselines": ["random span", "same-length function words"]
+}

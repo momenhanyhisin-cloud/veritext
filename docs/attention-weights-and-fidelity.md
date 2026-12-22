@@ -38,3 +38,13 @@ veritext 的检查对象是文本内部的数值冲突、悬空指代、空因�
 - `docs/antonymy-and-unit-granularity.md` 讨论的是文本内部的单位与可比性；本篇讨论的是模型侧权重的解释边界，两者互补。
 - `docs/embedding-geometry-and-svd.md` 讨论向量几何；注意力权重是 query–key 的相似度经 softmax 后的分配，不是嵌入空间的固定距离，不能直接把余弦相似度结论搬过来。
 - 本仓库当前仍是纯标准库规则检查器，没有引入任何模型依赖。
+
+## 五、落地：`python -m veritext attention-audit`
+
+V-A1–V-A5 现在是一个可执行的门（`veritext/attention_audit.py`）：
+
+```bash
+python -m veritext attention-audit examples/attention_record.json
+```
+
+记录必须带 `claim`、`model`、`layers`/`heads`、`prompt`、`aggregation`（single / mean / rollout；rollout 还须 `rollout_rule`）、`normalization`、`intervention`（`method`、有限数值的 `effect`、`metric`）以及至少两条不同的 `baselines`。缺任何一项退出码 1；坏 JSON 退出码 2；全齐退出码 0。它只检查“这条注意力归因是否具备可复核条件”，不检查归因是否正确。

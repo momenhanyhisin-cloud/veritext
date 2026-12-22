@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from .attention_audit import audit_file as audit_attention, render as attention_render
 from .evaluate import evaluate
 from .fidelity import compare as compare_fidelity, to_markdown as fidelity_markdown
 from .preprocess import clean, strip_references
@@ -73,6 +74,23 @@ def cmd_fidelity(args) -> int:
     return 0
 
 
+def cmd_attention_audit(args) -> int:
+    path = Path(args.file)
+    if not path.exists():
+        print(f"找不到文件：{path}", file=sys.stderr)
+        return 2
+    try:
+        rep = audit_attention(str(path))
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"输入错误：{exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+    else:
+        print(attention_render(rep))
+    return 0 if rep["ok"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="veritext", description="可审计的文本一致性诊断")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -96,6 +114,11 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--json", action="store_true")
     f.add_argument("--out", help="写到文件而不是打印")
     f.set_defaults(func=cmd_fidelity)
+
+    aa = sub.add_parser("attention-audit", help="校验注意力归因记录是否包含 V-A1–V-A5")
+    aa.add_argument("file")
+    aa.add_argument("--json", action="store_true")
+    aa.set_defaults(func=cmd_attention_audit)
 
     args = p.parse_args(argv)
     return args.func(args)
