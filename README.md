@@ -42,7 +42,10 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 
 解释忠实度的边界——思维链可能只是事后合理化、定义—应用分离，以及规则引擎能查与不能查的三层区分——见 [`docs/explanation-faithfulness.md`](docs/explanation-faithfulness.md)。它同样是设计注记，不是新功能。
 
-反义两型（渐进／互补）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 的报告已声明分母单位（word/char/mixed）并对跨语言或混合文本打印单位警告，但密度本身仍不可直接相减；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
+反义三型（渐进／互补／相对，据《语言学纲要》第五版核对）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 的报告已声明分母单位（word/char/mixed）并对跨语言或混合文本打印单位警告，但密度本身仍不可直接相减；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
+
+一篇关于**注意力权重与保真度**的设计注记——为什么 softmax 权重是分配不是证据、因果掩码是模型定义不是解释、KV Cache 与 FlashAttention 不改变数学结果，并给出 V-A1–V-A5 的干预检验字段——见 [`docs/attention-weights-and-fidelity.md`](docs/attention-weights-and-fidelity.md)。只提字段与边界，不加模型依赖。
+
 把文档当序列：逐句指标的 ACF、趋势强度与滑动窗口 KL 突变，以及密度的基准刻度（V1、V2 两条提案）见 [`docs/sequence-diagnostics-and-scaled-density.md`](docs/sequence-diagnostics-and-scaled-density.md)。这是设计注记与报告口径提案，不是新功能。
 
 困惑度、下一词概率与校准——为什么平均负对数似然取指数是困惑度、困惑度横比的四个硬条件、以及为什么概率高不等于有把握——见 [`docs/perplexity-probability-calibration.md`](docs/perplexity-probability-calibration.md)。这是口径提案，不是新功能。
@@ -114,12 +117,13 @@ docs/
   hedge-fidelity.md  跨文本保真度的指标、读法与边界
   discourse-diagnostics.md  C2/C3/C4 的话语层修正建议
   explanation-faithfulness.md  解释忠实度的边界与提案
-  antonymy-and-unit-granularity.md  反义两型、单位口径与可比性缺口
+  antonymy-and-unit-granularity.md  反义三型、单位口径与可比性缺口
   sequence-diagnostics-and-scaled-density.md  文本当序列：自相关、突变与密度刻度
   perplexity-probability-calibration.md  困惑度、下一词概率与校准的口径
   embedding-geometry-and-svd.md  词向量几何、注意力与低秩截断
   probability-convergence-and-limit-theorems.md  概率论口径、收敛与极限定理的常见误读
   multimodal-content-complementarity-and-measurement.md  多模态互补、帖子质量与聚合边界
+  attention-weights-and-fidelity.md  注意力权重、保真度与证据边界
 tests/
   test_basic.py   16 个检查回归
   test_fidelity.py 4 个保真度测试
