@@ -11,7 +11,8 @@ python -m veritext check your_text.txt          # 出 Markdown 报告
 python -m veritext check your_text.txt --json   # 出机器可读结果
 python -m veritext fidelity source.txt summary.txt  # 比较源文本与摘要的 hedge/因果动词密度
 python -m veritext eval                         # 跑受控注入评测
-python -m unittest discover -s tests            # 20 个回归测试
+python -m veritext attention-audit examples/attention_record.json  # 校验 V-A1–V-A5
+python -m unittest discover -s tests            # 26 个回归测试
 ```
 
 ## 它查什么
@@ -44,7 +45,7 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 
 反义三型（渐进／互补／相对，据《语言学纲要》第五版核对）与三处可比性缺口：C1 只抓数值、漏掉互补反义的极性冲突；`fidelity` 的报告已声明分母单位（word/char/mixed）并对跨语言或混合文本打印单位警告，但密度本身仍不可直接相减；TTR/MTLD 缺类型口径声明。见 [`docs/antonymy-and-unit-granularity.md`](docs/antonymy-and-unit-granularity.md)。这是设计注记与两处缺陷报告，不是新功能。
 
-一篇关于**注意力权重与保真度**的设计注记——为什么 softmax 权重是分配不是证据、因果掩码是模型定义不是解释、KV Cache 与 FlashAttention 不改变数学结果，并给出 V-A1–V-A5 的干预检验字段——见 [`docs/attention-weights-and-fidelity.md`](docs/attention-weights-and-fidelity.md)。只提字段与边界，不加模型依赖。
+一篇关于**注意力权重与保真度**的设计注记——为什么 softmax 权重是分配不是证据、因果掩码是模型定义不是解释、KV Cache 与 FlashAttention 不改变数学结果，并给出 V-A1–V-A5 的干预检验字段——见 [`docs/attention-weights-and-fidelity.md`](docs/attention-weights-and-fidelity.md)。字段已实现为 `python -m veritext attention-audit`；仍不引入模型依赖。
 
 把文档当序列：逐句指标的 ACF、趋势强度与滑动窗口 KL 突变，以及密度的基准刻度（V1、V2 两条提案）见 [`docs/sequence-diagnostics-and-scaled-density.md`](docs/sequence-diagnostics-and-scaled-density.md)。这是设计注记与报告口径提案，不是新功能。
 
