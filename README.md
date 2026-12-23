@@ -128,6 +128,7 @@ docs/
   multimodal-content-complementarity-and-measurement.md  多模态互补、帖子质量与聚合边界
   attention-weights-and-fidelity.md  注意力权重、保真度与证据边界
   classification-and-latent-structure-boundaries.md  分类指标、重抽样与潜结构边界
+  attention-state-and-decoding-boundaries.md  注意力、状态与解码边界
 tests/
   test_basic.py   16 个检查回归
   test_fidelity.py 4 个保真度测试
@@ -154,6 +155,8 @@ python -m veritext check examples/zh_sample.txt --no-clean
 2. **加"引用-论断对齐"**。把 [12] 这类引用标记与论断配对，看引用是否真的支撑它。动机来自 Matthew Lease 在 PSO 2024 AI Conference 主旨演讲（Understanding Responsible AI）中的论点：RAG 能引入新信息、便于检查证据，但被检索材料必须真正支撑主张——仅有来源链接不等于回答可靠。牛津—联合国 AI 法治课程材料把这表述为一条义务：核验不可委托给 AI，准确性始终是提交者的责任（课程材料口径）。
 3. **把 fidelity 从密度升级到主张级**。需要句对齐与四类标注；四分类人工一致性低于二分，先做二分会更稳。
 4. **做成浏览器插件或 API**。
+
+A design note on **attention, state and decoding boundaries** — why attention weights are routing rather than explanation, why FlashAttention is exact while sliding-window attention is not, why KV cache adds no context, why a fixed recurrent state has a bit-capacity limit, and why decoding parameters must be reported with any generated sample — is in [`docs/attention-state-and-decoding-boundaries.md`](docs/attention-state-and-decoding-boundaries.md). It adds no checker and changes no existing result.
 
 ## 相关项目
 
