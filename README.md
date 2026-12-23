@@ -57,6 +57,8 @@ C2/C3/C4 的话语层修正建议——指代类型、隐式因果、主张/前�
 
 多模态内容互补与测量边界——QCC-DML 的图文互补、帖子质量、来源可信度、购买唤起得分与 PEF，以及“互补不是两模态都有”“质量是二维的”“聚合层要重验”三条可迁移经验——见 [`docs/multimodal-content-complementarity-and-measurement.md`](docs/multimodal-content-complementarity-and-measurement.md)。这是设计注记，不是新功能。
 
+分类指标、重抽样与潜结构解释边界——为什么 9:1 不平衡下准确率失真、交叉验证要按文档分组、混合模型与 PCA 轴不能直接命名为错误类型，以及 V-C1–V-C5 评测清单——见 [`docs/classification-and-latent-structure-boundaries.md`](docs/classification-and-latent-structure-boundaries.md)。这是设计注记，不是新功能。
+
 ## 评测（可复现）
 
 方法：**受控注入**。准备 6 段不同体裁的干净文本（学术摘要、方法说明、结果报告、项目描述、科普、中文），把已知缺陷埋进去，看能不能抓到。真相是已知的，所以 precision 和 recall 都算得干净。
@@ -125,6 +127,7 @@ docs/
   probability-convergence-and-limit-theorems.md  概率论口径、收敛与极限定理的常见误读
   multimodal-content-complementarity-and-measurement.md  多模态互补、帖子质量与聚合边界
   attention-weights-and-fidelity.md  注意力权重、保真度与证据边界
+  classification-and-latent-structure-boundaries.md  分类指标、重抽样与潜结构边界
 tests/
   test_basic.py   16 个检查回归
   test_fidelity.py 4 个保真度测试
