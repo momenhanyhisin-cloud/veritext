@@ -152,6 +152,8 @@ A note on **representations, weights and coordinate boundaries** — why charact
 
 A note on **generalization claims and evidence boundaries** — why a sample description, a confidence interval, a worst-case bound and a population claim are not interchangeable, why selection on the same validation set changes the warrant, and what a sentence using "generalizes" must state — is in [`docs/generalization-claims-and-evidence-boundaries.md`](docs/generalization-claims-and-evidence-boundaries.md). It proposes V-GB1–V-GB4 and adds no checker.
 
+A note on **metrics, sampling and claim scope** — why discrimination (AUC), calibration, ranking, perplexity and robustness answer different questions, why the independent unit may be the topic pair rather than the row, and how aggregation and selection change what a score can claim — is in [`docs/metrics-sampling-and-claim-scope.md`](docs/metrics-sampling-and-claim-scope.md). It proposes V-GM1–V-GM4 and adds no checker.
+
 ## 下一步
 
 按收益排序：
