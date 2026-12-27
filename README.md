@@ -147,6 +147,8 @@ results/          样例报告 + 评测结果
 python -m veritext check examples/zh_sample.txt --no-clean
 ```
 
+A note on **representations, weights and coordinate boundaries** — why characters and weight multisets are invariant under basis change and relabeling, why per-head and per-neuron values are coordinate reports, and what a representation-level claim must state — is in [`docs/representations-weights-and-coordinate-boundaries.md`](docs/representations-weights-and-coordinate-boundaries.md). It proposes V-RP1–V-RP4 and adds no checker.
+
 ## 下一步
 
 按收益排序：
