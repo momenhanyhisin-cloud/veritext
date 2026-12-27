@@ -129,6 +129,7 @@ docs/
   attention-weights-and-fidelity.md  注意力权重、保真度与证据边界
   classification-and-latent-structure-boundaries.md  分类指标、重抽样与潜结构边界
   attention-state-and-decoding-boundaries.md  注意力、状态与解码边界
+  generalization-claims-and-evidence-boundaries.md  泛化声明、样本量与证据边界
 tests/
   test_basic.py   16 个检查回归
   test_fidelity.py 4 个保真度测试
@@ -148,6 +149,8 @@ python -m veritext check examples/zh_sample.txt --no-clean
 ```
 
 A note on **representations, weights and coordinate boundaries** — why characters and weight multisets are invariant under basis change and relabeling, why per-head and per-neuron values are coordinate reports, and what a representation-level claim must state — is in [`docs/representations-weights-and-coordinate-boundaries.md`](docs/representations-weights-and-coordinate-boundaries.md). It proposes V-RP1–V-RP4 and adds no checker.
+
+A note on **generalization claims and evidence boundaries** — why a sample description, a confidence interval, a worst-case bound and a population claim are not interchangeable, why selection on the same validation set changes the warrant, and what a sentence using "generalizes" must state — is in [`docs/generalization-claims-and-evidence-boundaries.md`](docs/generalization-claims-and-evidence-boundaries.md). It proposes V-GB1–V-GB4 and adds no checker.
 
 ## 下一步
 
